@@ -1,6 +1,9 @@
 class Solution:
     def strStr(self, haystack: str, needle: str) -> int:
-        for i in range(len(haystack)):
-            if haystack.startswith(needle, i):
-                return i
+        n = len(haystack)
+        m = len(needle)
+        for i in range(n-m+1):
+            if haystack[i:i+len(needle)] == needle:
+                    return i
         return -1
+
