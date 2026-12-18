@@ -1,8 +1,14 @@
 class Solution:
     def dominantIndex(self, nums: list[int]) -> int:
-        if len(nums)== 1:
-            return 0
-        n = sorted(nums)
-        if n[-1] >= 2*n[-2]:
-            return nums.index(n[-1])
-        return -1
+        best = nums[0]
+        best_i = 0
+        for i in range(1,len(nums)):
+            if nums[i]>best:
+                best = nums[i]
+                best_i = i
+        for i in range(len(nums)):
+            if i == best_i:
+                continue
+            if best<2*nums[i]:
+                return -1
+        return best_i
